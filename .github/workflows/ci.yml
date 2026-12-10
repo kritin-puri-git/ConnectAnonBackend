@@ -14,14 +14,14 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '25'
           distribution: 'temurin'
           cache: 'maven'
 
       - name: Clean, compile and run test
-        run: ./mvnw clean compile test
+        run: chmod -x mvnw && ./mvnw clean compile test
 
       - name: Build Docker image
         run: docker build -t connectanon-backend .
