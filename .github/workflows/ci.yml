@@ -21,7 +21,7 @@ jobs:
           cache: 'maven'
 
       - name: Clean, compile and run test
-        run: chmod -x mvnw && ./mvnw clean compile test
+        run: chmod +x mvnw && ./mvnw clean compile test
 
       - name: Build Docker image
         run: docker build -t connectanon-backend .
