@@ -1,9 +1,10 @@
 FROM eclipse-temurin:25-jdk-alpine AS build
 WORKDIR /app
 COPY .mvn/ .mvn
+
 COPY mvnw pom.xml ./
 
-RUN ./mvnw dependency:go-offline
+RUN  chmod +x mvnw && ./mvnw dependency:go-offline
 COPY src ./src
 
 RUN ./mvnw clean verify
