@@ -1,0 +1,33 @@
+name: ConnectAnon Backend CI-CD
+
+on:
+  push:
+    branches:
+      - main
+      - master
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Clean, compile and run test
+        run: ./mvnw clean compile test
+
+      - name: Build Docker image
+        run: docker build -t connectanon-backend .
+
+      - name: Trigger Render Deploy
+        env:
+          DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: curl -f -X POST "$DEPLOY_HOOK"
+
