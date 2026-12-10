@@ -5,6 +5,12 @@ on:
     branches:
       - main
       - master
+    paths:
+      - 'src/**'
+      - 'pom.xml'
+      - 'Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/ci.yml'
 jobs:
   build-test-deploy:
     runs-on: ubuntu-latest
